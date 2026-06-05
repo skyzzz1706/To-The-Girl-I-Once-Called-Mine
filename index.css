@@ -1,0 +1,1011 @@
+/* Color Palette & Styles based on referral file */
+:root {
+    --cream-bg: #fdf8f3;
+    --cream-gradient-start: #fff9f6;
+    --cream-gradient-end: #f5e6e0;
+    --rose-soft: #e8c4b8;
+    --rose-accent: #c4877a;
+    --text-dark: #3a2a2a;
+    --text-mid: #7a5c5c;
+    --accent-red: #8b4a4a;
+    --accent-red-glow: rgba(139, 74, 74, 0.15);
+    
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Cormorant Garamond', Georgia, serif;
+    --font-hindi: 'Noto Sans Devanagari', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--cream-bg);
+    color: var(--text-dark);
+    font-family: var(--font-sans);
+    overflow: hidden; /* JS manages absolute page fade transitions */
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+}
+
+/* Floating outline hearts background system */
+.hearts-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.heart-float {
+    position: absolute;
+    font-size: clamp(16px, 4vw, 24px);
+    opacity: 0;
+    pointer-events: none;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(105vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.7;
+    }
+    90% {
+        opacity: 0.3;
+    }
+    100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Pages Layout (Absolute overlays for redirection feel) */
+.pages {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    z-index: 1;
+}
+
+.page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 10;
+}
+
+/* Separate page background styles from referral file */
+.page-1 { background: linear-gradient(180deg, var(--cream-gradient-start) 0%, var(--cream-gradient-end) 100%); }
+.page-2 { background: var(--cream-bg); }
+.page-3 { background: linear-gradient(180deg, var(--cream-gradient-start) 0%, #f9ece8 100%); }
+.page-4 { background: var(--cream-bg); }
+.page-5 { background: #f9ece8; }
+.page-6 { background: linear-gradient(180deg, var(--cream-gradient-start) 0%, var(--cream-bg) 100%); }
+.page-7 { background: var(--cream-bg); }
+.page-8 { background: linear-gradient(180deg, var(--cream-gradient-end) 0%, var(--cream-bg) 100%); }
+
+.page.active {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 20;
+}
+
+/* Scrapbook Container (Flexbox collage layouts) */
+.scrapbook-container {
+    max-width: 950px;
+    width: 100%;
+    display: flex;
+    gap: 3.5rem;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 5;
+    padding: 2rem;
+    transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+    transform: translateY(20px);
+}
+
+.page.active .scrapbook-container {
+    transform: translateY(0);
+}
+
+.portrait-layout {
+    flex-direction: row;
+}
+
+.horizontal-layout {
+    flex-direction: row-reverse;
+}
+
+.text-only-layout {
+    flex-direction: column;
+    max-width: 750px;
+}
+
+/* Notebook paper lined background styling */
+.notebook-paper {
+    background: repeating-linear-gradient(
+        transparent,
+        transparent 27px,
+        rgba(200, 140, 120, 0.12) 27px,
+        rgba(200, 140, 120, 0.12) 28px
+    ), #fffdfb;
+    border: 1px solid rgba(200, 140, 120, 0.25);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(58, 42, 42, 0.05);
+    padding: 3rem 2rem;
+}
+
+/* Polaroid Photo Card styling */
+.polaroid-card {
+    background: #ffffff;
+    padding: 15px 15px 45px 15px; /* Classic polaroid spacing layout */
+    border-radius: 2px;
+    box-shadow: 0 10px 35px rgba(58, 42, 42, 0.12),
+                0 2px 5px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    max-width: 320px;
+    width: 100%;
+    flex-shrink: 0;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), 
+                opacity 0.5s ease, 
+                z-index 0.5s ease;
+}
+
+.polaroid-card:hover {
+    transform: scale(1.04) rotate(0deg) !important;
+    z-index: 30 !important;
+    opacity: 1 !important;
+    box-shadow: 0 15px 40px rgba(58, 42, 42, 0.2);
+}
+
+/* Tilts to mimic messy collage placements */
+.polaroid-tilt-left {
+    transform: rotate(-3.5deg);
+}
+
+.polaroid-tilt-right {
+    transform: rotate(3deg);
+}
+
+.polaroid-photo {
+    width: 100%;
+    height: 280px;
+    background: #f4efea;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.polaroid-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.polaroid-card:hover .polaroid-photo img {
+    transform: scale(1.04);
+}
+
+.grayscale-img {
+    filter: grayscale(100%) contrast(1.1);
+    transition: filter 0.8s ease, transform 0.6s ease !important;
+}
+
+.polaroid-card:hover .grayscale-img {
+    filter: grayscale(20%) contrast(1.05);
+}
+
+/* Polaroid handwriting caption frame */
+.polaroid-caption {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--text-dark);
+    margin-top: 15px;
+    text-align: center;
+    width: 100%;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/* Rotated Polaroid Image Container for Sideways Photo */
+.rotated-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f4efea;
+}
+
+.rotated-img {
+    transform: rotate(270deg) scale(1.45); /* Rotate 270deg and scale to clip to polaroid aspect */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Polaroid Collage Layouts (No overlaps/non-touching) */
+.polaroid-collage {
+    display: flex;
+    flex-direction: column; /* Stacks vertically to prevent hiding text */
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin: 1.5rem 0;
+}
+
+.polaroid-collage .polaroid-card:nth-child(1) {
+    transform: rotate(3deg);
+    z-index: 10;
+}
+
+.polaroid-collage .polaroid-card:nth-child(2) {
+    transform: rotate(-3deg) scale(0.9);
+    opacity: 1;
+    z-index: 8;
+}
+
+/* Side-by-side non-overlapping polaroids for desktop */
+.polaroid-collage-horizontal {
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin: 1.5rem 0;
+}
+
+.polaroid-collage-horizontal .polaroid-card:nth-child(1) {
+    transform: rotate(-2.5deg);
+    z-index: 10;
+}
+
+.polaroid-collage-horizontal .polaroid-card:nth-child(2) {
+    transform: rotate(3deg);
+    z-index: 8;
+}
+
+/* Smaller polaroids for pages with multiple photos to prevent overflow */
+.polaroid-card.polaroid-small {
+    max-width: 240px;
+    padding: 10px 10px 32px 10px;
+}
+
+.polaroid-card.polaroid-small .polaroid-photo {
+    height: 200px;
+}
+
+/* Washi-Tape effects to simulate scrapbook stickies */
+[class^="washi-tape-"] {
+    position: absolute;
+    width: 110px;
+    height: 32px;
+    background: rgba(232, 196, 184, 0.45);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    border-left: 1.5px dashed rgba(255, 255, 255, 0.5);
+    border-right: 1.5px dashed rgba(255, 255, 255, 0.5);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    z-index: 12;
+}
+
+.washi-tape-top-left {
+    top: -16px;
+    left: -25px;
+    transform: rotate(-35deg);
+    background: rgba(232, 196, 184, 0.45); /* Soft pink tape */
+}
+
+.washi-tape-top-right {
+    top: -16px;
+    right: -25px;
+    transform: rotate(35deg);
+    background: rgba(196, 135, 122, 0.35); /* Soft rose tape */
+}
+
+/* Scrapbook Sticker overlays */
+.sticker {
+    position: absolute;
+    font-size: 2.2rem;
+    user-select: none;
+    pointer-events: none;
+    z-index: 15;
+    filter: drop-shadow(0 2px 4px rgba(58, 42, 42, 0.15));
+    transition: transform 0.4s ease;
+}
+
+.scrapbook-container:hover .sticker {
+    transform: scale(1.08);
+}
+
+.heart-sticker-top { top: 5%; right: 15%; transform: rotate(15deg); font-size: 2.8rem; }
+.stamp-sticker { bottom: 8%; left: 5%; transform: rotate(-12deg); font-size: 2.5rem; }
+.flower-sticker { top: 8%; left: 8%; transform: rotate(-10deg); font-size: 2.4rem; }
+.kiss-sticker { bottom: 5%; right: 12%; transform: rotate(20deg); }
+.broken-heart-sticker { top: 5%; right: 5%; transform: rotate(-25deg); }
+.star-doodle-left { top: 40%; left: -30px; color: var(--rose-accent); }
+.star-doodle-right { bottom: 40%; right: -30px; color: var(--rose-accent); }
+.teddy-sticker { bottom: 5%; left: 5%; transform: rotate(-15deg); font-size: 2.6rem; }
+.paperplane-sticker { top: 6%; right: 10%; transform: rotate(25deg); }
+.star-sticker { top: 10%; left: 15%; transform: rotate(-15deg); }
+.heart-drawn-sticker { top: 6%; right: 8%; transform: rotate(12deg); }
+.kiss-seal-sticker { bottom: 8%; left: 8%; transform: rotate(-18deg); }
+.letter-sticker { top: 8%; left: 8%; transform: rotate(12deg); }
+.sparkles-sticker { bottom: 8%; right: 8%; transform: rotate(-10deg); }
+
+/* Typography & Content cards inside Scrapbook */
+.content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 300px;
+}
+
+.text-only-layout .content {
+    text-align: center;
+    max-width: 680px;
+}
+
+.date-badge {
+    font-family: var(--font-sans);
+    font-size: 1.15rem;
+    font-weight: 300;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--rose-accent);
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.3rem, 5.5vw, 4rem);
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--text-dark);
+    margin: 1rem 0;
+}
+
+.title span {
+    font-style: italic;
+    color: var(--rose-accent);
+    display: block;
+}
+
+.sub-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--text-dark);
+    margin-bottom: 1.2rem;
+}
+
+.text-accent {
+    color: var(--accent-red);
+}
+
+.text {
+    font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin: 1rem 0;
+    font-weight: 300;
+}
+
+.font-italic {
+    font-style: italic;
+}
+
+.highlight-box {
+    border-left: 2px solid var(--rose-accent);
+    padding: 0.5rem 0 0.5rem 1.2rem;
+    text-align: left;
+    margin: 1.5rem 0;
+    color: var(--text-dark);
+    font-style: italic;
+}
+
+.text-only-layout .highlight-box {
+    max-width: 600px;
+    margin: 1.5rem auto;
+}
+
+/* Hindi text styles (Noto Sans Devanagari) */
+.hindi {
+    font-family: var(--font-hindi);
+    font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+    line-height: 2.1;
+    color: var(--rose-accent);
+    margin: 1.5rem 0;
+    font-weight: 300;
+}
+
+.decoration {
+    font-size: 1.2rem;
+    color: var(--rose-soft);
+    margin: 1.5rem 0;
+    letter-spacing: 8px;
+    user-select: none;
+}
+
+/* Nav Bar Dots (Referral layout style) */
+.nav {
+    position: fixed;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 12px 20px;
+    border-radius: 50px;
+    box-shadow: 0 4px 25px rgba(200, 140, 120, 0.2);
+    border: 1px solid rgba(200, 140, 120, 0.1);
+}
+
+.nav-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--rose-accent);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    opacity: 0.35;
+}
+
+.nav-dot:hover {
+    opacity: 0.7;
+    transform: scale(1.2);
+}
+
+.nav-dot.active {
+    background: var(--accent-red);
+    opacity: 1;
+    transform: scale(1.4);
+}
+
+/* Slide Control Nav Buttons */
+.nav-controls {
+    position: fixed;
+    bottom: 25px;
+    right: 2.5rem;
+    display: flex;
+    gap: 1rem;
+    z-index: 100;
+}
+
+.nav-arrow-btn {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(200, 140, 120, 0.2);
+    color: var(--text-dark);
+    padding: 0.6rem 1.2rem;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    outline: none;
+    box-shadow: 0 4px 15px rgba(200, 140, 120, 0.1);
+}
+
+.nav-arrow-btn:hover:not(:disabled) {
+    background: var(--rose-soft);
+    border-color: var(--rose-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(200, 140, 120, 0.2);
+}
+
+.nav-arrow-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* Music Wave Equalizer Styling */
+.audio-control-container {
+    position: fixed;
+    top: 2rem;
+    right: 2.5rem;
+    z-index: 100;
+}
+
+.audio-btn {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(200, 140, 120, 0.2);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(200, 140, 120, 0.1);
+}
+
+.audio-btn:hover {
+    border-color: var(--rose-accent);
+    background: var(--cream-gradient-start);
+    transform: scale(1.05);
+}
+
+.sound-wave {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2px;
+    height: 18px;
+    width: 22px;
+    position: absolute;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.music-icon {
+    font-size: 1.2rem;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+    color: var(--rose-accent);
+}
+
+.sound-wave.playing {
+    opacity: 1;
+}
+
+.sound-wave.playing + .music-icon {
+    opacity: 0;
+}
+
+.stroke {
+    display: block;
+    width: 2px;
+    background: var(--accent-red);
+    border-radius: 2px;
+    height: 100%;
+    animation: soundWaveAnim 1.2s infinite ease-in-out alternate;
+}
+
+.stroke:nth-child(1) { animation-delay: 0.1s; height: 30%; }
+.stroke:nth-child(2) { animation-delay: 0.3s; height: 60%; }
+.stroke:nth-child(3) { animation-delay: 0s;   height: 100%; }
+.stroke:nth-child(4) { animation-delay: 0.5s; height: 40%; }
+.stroke:nth-child(5) { animation-delay: 0.2s; height: 70%; }
+
+@keyframes soundWaveAnim {
+    0% { transform: scaleY(0.1); }
+    100% { transform: scaleY(1); }
+}
+
+/* Page 8 Pulsate Heart Trigger */
+.heart-pulse {
+    display: inline-block;
+    animation: heartbeat 1.5s infinite;
+    font-size: 2.2rem;
+    filter: drop-shadow(0 0 10px rgba(139, 74, 74, 0.2));
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+}
+
+.bottle-container {
+    margin-top: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.bottle-container:hover {
+    transform: translateY(-3px);
+}
+
+.interactive-prompt {
+    font-family: var(--font-sans);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--rose-accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Handwritten Parchment Letter Overlay style */
+.letter-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(58, 42, 42, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    padding: 20px;
+}
+
+.letter-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.letter-paper {
+    background: #fdfaf6;
+    color: #4a3636;
+    border-radius: 8px;
+    padding: 3rem 2.5rem;
+    max-width: 580px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 20px 45px rgba(58, 42, 42, 0.25),
+                inset 0 0 40px rgba(200, 140, 120, 0.08);
+    border: 1px solid rgba(200, 140, 120, 0.2);
+    transform: scale(0.9) rotate(-1deg);
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.letter-overlay.open .letter-paper {
+    transform: scale(1) rotate(0deg);
+}
+
+.close-letter-btn {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.5rem;
+    font-size: 2.2rem;
+    background: none;
+    border: none;
+    color: var(--rose-accent);
+    cursor: pointer;
+    transition: color 0.3s ease;
+    line-height: 1;
+}
+
+.close-letter-btn:hover {
+    color: var(--accent-red);
+}
+
+.letter-title {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-style: italic;
+    border-bottom: 1px solid rgba(200, 140, 120, 0.25);
+    padding-bottom: 0.8rem;
+    margin-bottom: 1.5rem;
+    color: var(--accent-red);
+}
+
+.letter-body {
+    font-family: var(--font-sans);
+    font-size: 1.15rem;
+    line-height: 1.8;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    text-align: justify;
+}
+
+.letter-sign {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-style: italic;
+    margin-top: 1.5rem;
+    color: var(--accent-red);
+    text-align: right;
+}
+
+/* SPECIFIC PAGE 8 REPLICA COLLAGE STYLING (Overlapping allowed here!) */
+.replica-scrapbook-page {
+    position: relative;
+    width: 100%;
+    height: 90vh;
+    max-height: 650px;
+    display: flex;
+    justify-content: center; /* Center them close together */
+    align-items: center;
+    gap: 1.5rem; /* Reduced gap to bring them close together */
+    padding: 2.5rem 2.5rem;
+    overflow: hidden;
+    /* Frame style matching model picture look */
+    border: 10px solid #f5e6e0;
+    outline: 2px solid #c4877a;
+    box-shadow: 0 15px 40px rgba(196, 135, 122, 0.18),
+                inset 0 0 25px rgba(196, 135, 122, 0.08);
+}
+
+.replica-bg-text {
+    position: absolute;
+    top: 10%;
+    left: 20%;
+    font-family: var(--font-serif);
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    color: rgba(196, 135, 122, 0.12);
+    font-style: italic;
+    transform: rotate(-3deg);
+    z-index: 1;
+    pointer-events: none;
+    width: 500px;
+    text-align: left;
+    line-height: 1.5;
+}
+
+.polaroid-strip {
+    background: #ffffff;
+    padding: 10px 10px 25px 10px;
+    border-radius: 2px;
+    box-shadow: 0 8px 30px rgba(58, 42, 42, 0.12);
+    width: 155px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    transform: rotate(-5.5deg);
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), z-index 0.5s ease;
+    z-index: 10;
+}
+
+.polaroid-strip:hover {
+    transform: scale(1.04) rotate(0deg) !important;
+    z-index: 25;
+}
+
+.strip-photo {
+    width: 135px;
+    height: 115px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.strip-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.strip-caption {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--text-dark);
+    margin-top: 10px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.replica-right-group {
+    position: relative;
+    width: 380px;
+    height: 480px;
+    flex-shrink: 0;
+    margin-right: 20px;
+}
+
+.replica-right-group .large-replica-card {
+    position: absolute;
+    top: 20px;
+    right: 10px;
+    width: 250px;
+    z-index: 10;
+    transform: rotate(5deg);
+}
+
+.replica-right-group .small-replica-card {
+    position: absolute;
+    bottom: 20px;
+    left: 10px;
+    width: 210px;
+    z-index: 12;
+    transform: rotate(-6deg);
+    opacity: 0.95;
+}
+
+.replica-right-group .polaroid-card:hover {
+    z-index: 30 !important;
+    opacity: 1 !important;
+    transform: scale(1.05) rotate(0deg) !important;
+}
+
+/* Polaroid Collage Stickers modeled after user reference image */
+.lipstick-sticker {
+    top: 25%;
+    left: -15px;
+    font-size: 5.5rem;
+    opacity: 0.15;
+    transform: rotate(-25deg);
+}
+
+.wax-seal-sticker {
+    top: 4%;
+    left: 140px;
+    font-size: 2.2rem;
+    opacity: 0.85;
+    transform: rotate(-10deg);
+}
+
+.teddy-sticker-large {
+    bottom: 4%;
+    right: 20px;
+    font-size: 4.5rem;
+    opacity: 0.95;
+    transform: rotate(8deg);
+    z-index: 20;
+}
+
+.love-note-sticker {
+    bottom: 6%;
+    left: 120px;
+    background: #fffdfb;
+    border: 1px solid rgba(200, 140, 120, 0.25);
+    padding: 10px 14px;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--text-mid);
+    line-height: 1.4;
+    transform: rotate(-3deg);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    z-index: 15;
+}
+
+/* Responsive Scaling for Mobile Devices */
+@media (max-width: 900px) {
+    .scrapbook-container {
+        flex-direction: column !important;
+        gap: 2rem;
+        padding: 1.5rem 1rem;
+        max-height: 85vh;
+        overflow-y: auto;
+        justify-content: flex-start;
+    }
+
+    .polaroid-collage,
+    .polaroid-collage-horizontal {
+        flex-direction: column;
+        gap: 1rem;
+        margin: 1rem 0;
+        width: auto;
+        height: auto;
+    }
+
+    .polaroid-collage .polaroid-card:nth-child(1),
+    .polaroid-collage .polaroid-card:nth-child(2),
+    .polaroid-collage-horizontal .polaroid-card:nth-child(1),
+    .polaroid-collage-horizontal .polaroid-card:nth-child(2) {
+        max-width: 230px;
+        transform: rotate(2deg) !important;
+        position: static;
+        opacity: 1;
+    }
+
+    /* Page 8 Replica specific mobile overrides */
+    .replica-scrapbook-page {
+        flex-direction: column !important;
+        height: auto;
+        max-height: 85vh;
+        overflow-y: auto;
+        gap: 1.5rem;
+        padding: 1.5rem 1rem;
+        justify-content: flex-start;
+        border-width: 6px !important; /* Thinner border on mobile */
+    }
+
+    .polaroid-strip {
+        width: 125px;
+        padding: 8px 8px 20px 8px;
+        transform: rotate(-3deg);
+    }
+    
+    .strip-photo {
+        width: 109px;
+        height: 96px;
+    }
+
+    .replica-right-group {
+        width: 270px;
+        height: 300px;
+        margin: 0.5rem 0;
+        position: relative;
+        flex-shrink: 0;
+    }
+
+    .replica-right-group .large-replica-card {
+        width: 180px;
+        position: absolute;
+        top: 10px;
+        right: 0;
+        transform: rotate(5deg);
+    }
+
+    .replica-right-group .small-replica-card {
+        width: 150px;
+        position: absolute;
+        bottom: 10px;
+        left: 0;
+        transform: rotate(-6deg);
+    }
+
+    .polaroid-card {
+        padding: 10px 10px 30px 10px;
+    }
+
+    .polaroid-photo {
+        height: 180px;
+    }
+    
+    .rotated-img {
+        transform: rotate(270deg) scale(1.6); /* Scale up further on mobile rotated frame */
+    }
+
+    .content {
+        min-width: 100%;
+        text-align: center;
+        padding: 0;
+    }
+
+    .highlight-box {
+        text-align: center;
+        padding-left: 0;
+        border-left: none;
+        border-top: 1px solid var(--rose-accent);
+        border-bottom: 1px solid var(--rose-accent);
+        padding: 1rem 0;
+    }
+
+    /* Hide absolute clutter stickers on mobile to preserve layout */
+    .sticker, .teddy-sticker-large, .love-note-sticker, .lipstick-sticker, .wax-seal-sticker, .doodle-bg-text {
+        display: none; 
+    }
+
+    .nav {
+        width: 90%;
+        max-width: 320px;
+        bottom: 20px;
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .nav-controls {
+        display: none; /* Mobile navigation uses dots or swiping */
+    }
+
+    .audio-control-container {
+        top: 1.5rem;
+        right: 1.5rem;
+    }
+}

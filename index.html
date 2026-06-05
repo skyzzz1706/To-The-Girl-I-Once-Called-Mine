@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday ❤️</title>
+    <!-- Romantic and clean Google Fonts from referral file -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Sans+Devanagari:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    
+    <!-- Ambient Floating Hearts Background -->
+    <div class="hearts-bg" id="heartsContainer"></div>
+
+    <!-- Background Music Control (Rose / Cream Theme) -->
+    <div class="audio-control-container">
+        <button id="music-toggle-btn" class="audio-btn" aria-label="Toggle background music">
+            <span class="music-icon">🎵</span>
+            <div class="sound-wave">
+                <span class="stroke"></span>
+                <span class="stroke"></span>
+                <span class="stroke"></span>
+                <span class="stroke"></span>
+                <span class="stroke"></span>
+            </div>
+        </button>
+    </div>
+
+    <!-- Hidden background audio stream: Set to play song.mp3 locally (Kannukulla song) -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="song.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- Navigation Dots Container -->
+    <div class="nav" id="nav"></div>
+
+    <!-- Main Pages Wrapper (9 Pages Total) -->
+    <div class="pages" id="pages">
+        
+        <!-- PAGE 1: COVER -->
+        <div class="page page-1 active" id="page-0">
+            <div class="scrapbook-container portrait-layout">
+                <!-- Polaroid Frame -->
+                <div class="polaroid-card polaroid-tilt-left">
+                    <div class="washi-tape-top-left"></div>
+                    <div class="polaroid-photo">
+                        <img src="images/her_portrait_1.jpg" alt="Your Portrait">
+                    </div>
+                    <div class="polaroid-caption">June 6th, 2026 ❤️</div>
+                </div>
+
+                <!-- Text Content Card -->
+                <div class="content">
+                    <span class="date-badge">A Birthday Dedication</span>
+                    <h1 class="title">
+                        Happy Birthday<br>
+                        <span>My Love</span>
+                    </h1>
+                    <div class="decoration">✧ ✧ ✧</div>
+                    <p class="text">
+                        A silent wish sent across the distance. Tonight, the stars align to celebrate the day you brought your light into this world.
+                    </p>
+                    <p class="text font-italic text-accent" style="margin-top: 25px;">
+                        Even though our paths are different now,<br>
+                        your day will always remain sacred to me.
+                    </p>
+                </div>
+                
+                <!-- Scrapbook Stickers -->
+                <div class="sticker heart-sticker-top">❤️</div>
+                <div class="sticker stamp-sticker">💌</div>
+            </div>
+        </div>
+
+        <!-- PAGE 2: THE BRIGHTEST LIGHT -->
+        <div class="page page-2" id="page-1">
+            <div class="scrapbook-container horizontal-layout">
+                <!-- Text Content Card -->
+                <div class="content">
+                    <h2 class="sub-title">The Brightest Light</h2>
+                    <div class="decoration">✧ ✧ ✧</div>
+                    <p class="text">
+                        You always possessed this rare, untamed spark.<br>
+                        Your laughter had a way of filling all the empty corners of my heart,<br>
+                        and your presence was the warmest shelter I have ever known.
+                    </p>
+                    <p class="text font-italic">
+                        On your special day, I hope you are surrounded by the kind of happiness<br>
+                        you once gave so effortlessly to everyone around you.
+                    </p>
+                </div>
+
+                <!-- Single rotated photo (replaces collage to prevent text overlap) -->
+                <div class="polaroid-card polaroid-tilt-right">
+                    <div class="washi-tape-top-right"></div>
+                    <div class="polaroid-photo rotated-container">
+                        <img src="images/her_portrait_2.jpg" alt="Your Smile" class="rotated-img">
+                    </div>
+                    <div class="polaroid-caption">That smile... ✧</div>
+                </div>
+                
+                <!-- Scrapbook Stickers -->
+                <div class="sticker flower-sticker">🌸</div>
+                <div class="sticker kiss-sticker">💋</div>
+            </div>
+        </div>
+
+        <!-- PAGE 3: HEARTBREAK / SONG PART 1 -->
+        <div class="page page-3" id="page-2">
+            <div class="scrapbook-container portrait-layout notebook-paper">
+                <!-- Polaroid Frame containing butterfly filter portrait -->
+                <div class="polaroid-card polaroid-tilt-left">
+                    <div class="washi-tape-top-left"></div>
+                    <div class="polaroid-photo">
+                        <img src="images/her_portrait_3.jpg" alt="Your Portrait">
+                    </div>
+                    <div class="polaroid-caption">Thinking of you ❤️</div>
+                </div>
+
+                <div class="content">
+                    <h2 class="sub-title text-accent">A Promise Lost</h2>
+                    <p class="hindi">
+                        क्यूँ तूने मेरी फ़ुर्सत की<br>
+                        क्यूँ दिल में इतनी हरकत की<br>
+                        इश्क़ में इतनी बरकत की<br>
+                        ये तूने क्या किया...
+                    </p>
+                    <div class="decoration">♡ ♡ ♡</div>
+                    <p class="text">
+                        I gave you my peace, my quiet, and my absolute trust. You took that silence and turned it into an echo of questions.
+                    </p>
+                    <p class="text font-italic">
+                        I did not deserve the coldness you walked away with,<br>
+                        yet even in the hurt, I cannot bring myself to regret the love I gave.
+                    </p>
+                </div>
+                
+                <!-- Stickers -->
+                <div class="sticker broken-heart-sticker">💔</div>
+                <div class="sticker star-doodle-left">✧</div>
+                <div class="sticker star-doodle-right">✦</div>
+            </div>
+        </div>
+
+        <!-- PAGE 4: COZY MEMORIES (Clean side-by-side view) -->
+        <div class="page page-4" id="page-3">
+            <div class="scrapbook-container portrait-layout">
+                <!-- Polaroid Frame (Couple hug only, as requested) -->
+                <div class="polaroid-card polaroid-tilt-left">
+                    <div class="washi-tape-top-right"></div>
+                    <div class="polaroid-photo">
+                        <img src="images/couple_hug.jpg" alt="Our Hug" class="grayscale-img">
+                    </div>
+                    <div class="polaroid-caption">Safe In My Arms ❤️</div>
+                </div>
+
+                <!-- Text Content Card -->
+                <div class="content">
+                    <h2 class="sub-title">Safe In Our Sanctuary</h2>
+                    <div class="decoration">✧ ✧ ✧</div>
+                    <p class="text">
+                        We once built a world in our embrace. When the storms outside got too loud, we found our peace right here, thinking we were infinite.
+                    </p>
+                    <p class="text highlight-box">
+                        He might hold your hand in the light, but did he ever hold your soul with the weight of a thousand unspoken promises? I still carry the warmth of our memories, waiting for the winter in my heart to end.
+                    </p>
+                </div>
+                
+                <!-- Stickers -->
+                <div class="sticker teddy-sticker">🧸</div>
+                <div class="sticker paperplane-sticker">✈️</div>
+            </div>
+        </div>
+
+        <!-- PAGE 5: SONG PART 2 -->
+        <div class="page page-5" id="page-4">
+            <div class="scrapbook-container horizontal-layout">
+                <!-- Text Content Card -->
+                <div class="content">
+                    <h2 class="sub-title text-accent">Wandering Alone</h2>
+                    <p class="hindi">
+                        फिरूँ अब मारा मारा मैं<br>
+                        चाँद से बिछड़ा तारा मैं<br>
+                        दिल से इतना क्यूँ हारा मैं<br>
+                        ये तूने क्या किया...
+                    </p>
+                    <div class="decoration">♡ ♡ ♡</div>
+                    <p class="text">
+                        Like a star severed from its moon, drifting aimlessly in the cold, dark night. I won every battle against the world for us, only to lose the single battle that mattered most—the fight for your heart.
+                    </p>
+                </div>
+
+                <!-- Polaroid Frame -->
+                <div class="polaroid-card polaroid-tilt-right">
+                    <div class="washi-tape-top-left"></div>
+                    <div class="polaroid-photo">
+                        <img src="images/couple_kiss_bw.jpg" alt="Our Kiss" class="grayscale-img">
+                    </div>
+                    <div class="polaroid-caption">Muwah 💋</div>
+                </div>
+                
+                <!-- Stickers -->
+                <div class="sticker star-sticker">✨</div>
+            </div>
+        </div>
+
+        <!-- PAGE 6: UNCHANGING TRUTH (Clean side-by-side couple photos) -->
+        <div class="page page-6" id="page-5">
+            <div class="scrapbook-container portrait-layout">
+                <!-- Polaroid Frame (Couple kiss color only to prevent text overlap) -->
+                <div class="polaroid-card polaroid-tilt-left">
+                    <div class="washi-tape-top-left"></div>
+                    <div class="polaroid-photo">
+                        <img src="images/couple_kiss_color.jpg" alt="July 5, 2025">
+                    </div>
+                    <div class="polaroid-caption">July 5th, 2025 🤍</div>
+                </div>
+
+                <!-- Text Content Card -->
+                <div class="content">
+                    <h2 class="sub-title">An Unchanging Truth</h2>
+                    <div class="decoration">✧ ✧ ✧</div>
+                    <p class="text">
+                        A moment frozen in my memories. You may be walking a different path now, writing new chapters with someone else, but some connections run too deep to be erased by time or distance.
+                    </p>
+                    <p class="text highlight-box">
+                        I conquered my greatest fears just to stand by your side. I would still choose your storms over anyone else's calm. My love remains, quiet and absolute.
+                    </p>
+                </div>
+                
+                <!-- Stickers -->
+                <div class="sticker heart-drawn-sticker">❤️</div>
+                <div class="sticker kiss-seal-sticker">💋</div>
+            </div>
+        </div>
+
+        <!-- PAGE 7: SONG PART 3 -->
+        <div class="page page-7" id="page-6">
+            <div class="scrapbook-container horizontal-layout notebook-paper">
+                <!-- Polaroid Frame containing panda filter portrait -->
+                <div class="polaroid-card polaroid-tilt-right">
+                    <div class="washi-tape-top-right"></div>
+                    <div class="polaroid-photo">
+                        <img src="images/her_portrait_4.jpg" alt="Panda Filter">
+                    </div>
+                    <div class="polaroid-caption">Always in my mind ✧</div>
+                </div>
+
+                <div class="content">
+                    <h2 class="sub-title text-accent">My Ultimate Surrender</h2>
+                    <p class="hindi">
+                        सारी दुनिया से जीत के मैं आया हूँ इधर<br>
+                        तेरे आगे ही मैं हारा किया तूने क्या असर<br>
+                        मैं दिल का राज़ कहता हूँ<br>
+                        के जब जब साँसें लेता हूँ<br>
+                        तेरा ही नाम लेता हूँ<br>
+                        ये तूने क्या किया...
+                    </p>
+                    <div class="decoration">♡ ♡ ♡</div>
+                    <p class="text highlight-box">
+                        They might offer you temporary warmth, but no one will ever love you with the depth of a soul that was willing to shatter just to keep you whole.
+                    </p>
+                </div>
+                
+                <!-- Stickers -->
+                <div class="sticker letter-sticker">✉️</div>
+                <div class="sticker sparkles-sticker">✨</div>
+            </div>
+        </div>
+
+        <!-- PAGE 8: DEDICATED COLLAGE REPLICA (Overlapping frames matching user reference image exactly) -->
+        <div class="page page-8" id="page-7">
+            <div class="replica-scrapbook-page notebook-paper">
+                <!-- Background handwritten text simulation -->
+                <div class="replica-bg-text">And I chose the one... who was there...</div>
+                
+                <!-- Left: Polaroid Film Strip (3 photos stacked vertically) -->
+                <div class="polaroid-strip polaroid-tilt-left">
+                    <div class="washi-tape-top-left" style="width: 80px; left: -10px; height: 26px;"></div>
+                    <div class="strip-photo"><img src="images/couple_kiss_bw.jpg" alt="Kiss"></div>
+                    <div class="strip-photo"><img src="images/couple_selfie_dog.jpg" alt="Selfie Dog"></div>
+                    <div class="strip-photo"><img src="images/couple_selfie_kiss.jpg" alt="Selfie Kiss"></div>
+                    <div class="strip-caption">Favorite person 🤍</div>
+                </div>
+
+                <!-- Right: Overlapping Polaroids (overlapping allowed here!) -->
+                <div class="replica-right-group">
+                    <!-- Couch Equivalent (Large Polaroid) -->
+                    <div class="polaroid-card large-replica-card">
+                        <div class="washi-tape-top-right" style="width: 95px; right: -18px;"></div>
+                        <div class="polaroid-photo">
+                            <img src="images/couple_selfie_kiss.jpg" alt="Our Selfie Kiss">
+                        </div>
+                        <div class="polaroid-caption">Always Us 🤍</div>
+                    </div>
+                    <!-- Museum Equivalent (Smaller Polaroid, overlapping from behind/below) -->
+                    <div class="polaroid-card small-replica-card">
+                        <div class="washi-tape-top-left" style="width: 85px; left: -15px;"></div>
+                        <div class="polaroid-photo">
+                            <img src="images/couple_selfie_dog.jpg" alt="Our Selfie Dog">
+                        </div>
+                        <div class="polaroid-caption">Forever ✧</div>
+                    </div>
+                </div>
+
+                <!-- Scrapbook Stickers (Exactly like the attached image) -->
+                <div class="sticker lipstick-sticker">💋</div>
+                <div class="sticker wax-seal-sticker">🔴</div>
+                <div class="sticker teddy-sticker-large">🧸</div>
+                <div class="sticker love-note-sticker">
+                    <p>you.</p>
+                    <p>i truly love you,</p>
+                    <p>with all my heart.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 9: ETERNAL WAIT & LETTER -->
+        <div class="page page-9" id="page-8">
+            <div class="scrapbook-container portrait-layout">
+                <!-- Polaroid Frame containing traditional dress portrait -->
+                <div class="polaroid-card polaroid-tilt-left">
+                    <div class="washi-tape-top-left"></div>
+                    <div class="polaroid-photo">
+                        <img src="images/her_portrait_5.jpg" alt="Traditional Dress">
+                    </div>
+                    <div class="polaroid-caption">Eternal memory ❤️</div>
+                </div>
+
+                <div class="content">
+                    <p class="text" style="font-size: 2.2rem; margin: 10px 0;">
+                        <span class="heart-pulse">❤️</span>
+                    </p>
+                    <h2 class="sub-title">Always Waiting</h2>
+                    <div class="decoration">✧ ✧ ✧</div>
+                    
+                    <div class="bottle-container" id="bottle-trigger">
+                        <p class="interactive-prompt">Click the heart to unlock my final letter</p>
+                    </div>
+
+                    <!-- Handwritten letter overlay dialog -->
+                    <div class="letter-overlay" id="letter-overlay">
+                        <div class="letter-paper">
+                            <button class="close-letter-btn" id="close-letter" aria-label="Close letter">&times;</button>
+                            <h3 class="letter-title">To the One I Still Wait For...</h3>
+                            <div class="letter-body">
+                                <p>Happy Birthday.</p>
+                                <p>
+                                    I wrote this website not to disturb your peace, but because my feelings couldn't remain silent. June 6th will always be a sacred day in my calendar.
+                                </p>
+                                <p>
+                                    We are apart, and you've chosen someone else's company. I know I cannot force your heart. But I wanted you to know that the love I have for you isn't temporary. It didn't fade when things got hard, and it didn't disappear when you left.
+                                </p>
+                                <p>
+                                    The pain you caused me was heavy. I did not deserve to be cast aside so easily after everything we shared. Yet, my heart refuses to hold anger. Instead, it holds hope.
+                                </p>
+                                <p>
+                                    I am still here. No games, no conditions. Just me, waiting at the crossroads we once built together. If you ever look back, if you ever realize that what we had was deeper and better than anything else, you will find me exactly where you left me.
+                                </p>
+                                <p class="letter-sign">Always Yours,</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- Navigation arrows for slide redirects -->
+    <div class="nav-controls">
+        <button id="prev-page-btn" class="nav-arrow-btn" disabled>&larr; Prev</button>
+        <button id="next-page-btn" class="nav-arrow-btn">Next &rarr;</button>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
